@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard AquaTech | Sara</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #003366;
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .chart-card {
+            background-color: white;
+            flex: 1; 
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Monitoramento de Sensores - AquaTech</h1>
+
+    <div class="container">
+        <div class="chart-card">
+            <h3>Temperatura e Umidade por Horário</h3>
+            <canvas id="chartLinha"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Média Mensal (Temperatura e Umidade)</h3>
+            <canvas id="chartBarra"></canvas>
+        </div>
+    </div>
+
+</body>
+</html>
+
+<script>
+  
+    const labelsHorario = ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+    
+    new Chart(document.getElementById('chartLinha'), {
+        type: 'line',
+        data: {
+            labels: labelsHorario,
+            datasets: [
+                {
+                    label: 'Temperatura (ºC)',
+                    data: [30, 29, 28, 25, 22, 23],
+                    borderColor: '#d67d91',
+                    backgroundColor: '#d67d91',
+                },
+                {
+                    label: 'Umidade (%)',
+                    data: [80, 82, 80, 85, 80, 83],
+                    borderColor: '#698cd0',
+                    backgroundColor: '#698cd0',
+                }
+            ]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+    });
+
+    const labelMeses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'];
+
+    new Chart(document.getElementById('chartBarra'), {
+        type: 'bar',
+        data: {
+            labels: labelMeses,
+            datasets: [
+                {
+                    label: 'Temp. Média',
+                    data: [22, 24, 27, 23, 20, 18],
+                    backgroundColor: '#d67d91'
+                },
+                {
+                    label: 'Umid. Média',
+                    data: [90, 89, 93, 87, 88, 82],
+                    backgroundColor: '#698cd0'
+                }
+            ]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+    });
+</script>
